@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>File Manager</title>
+    <style>
+      input {
+        padding: 5px;
+      }
+      button {
+        margin-left: 10px;
+        padding: 5px 10px;
+      }
+      ul {
+        margin-top: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>File Manager</h1>
+
+    <button onclick="listFiles()">List All Files</button>
+    <br /><br />
+
+    <input id="searchInput" type="text" placeholder="Search by name..." />
+    <button onclick="searchFiles()">Search</button>
+
+    <ul id="fileList"></ul>
+
+    <script>
+      const fileList = document.getElementById("fileList");
+
+      function renderFiles(files) {
+        fileList.innerHTML = "";
+        if (files.length === 0) {
+          fileList.innerHTML = "<li>No Files Found</li>";
+          return;
+        }
+        files.forEach((file) => {
+          if (file.includes(".")) {
+            const li = document.createElement("li");
+            li.textContent = file;
+            fileList.appendChild(li);
+          } else {
+            const li = document.createElement("li");
+            li.textContent = file;
+            fileList.appendChild(li);
+            const button = document.createElement("button");
+          }
+        });
+      }
+
+      async function listFiles() {
+        const res = await fetch("http://localhost:3000/list");
+        const data = await res.json();
+        renderFiles(data.files);
+      }
+
+      async function searchFiles() {
+        const query = document.getElementById("searchInput").value;
+        const res = await fetch(`http://localhost:3000/search?name=${query}`);
+        const data = await res.json();
+        renderFiles(data.files);
+      }
+    </script>
+  </body>
+</html>
